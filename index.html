@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANTUARIO LA PORCADA · Instrumento Fiduciario Panameño · Panamanian Fiduciary Instrument</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --bg-soft:#0a0a0a;
+    --bg-card:#0d0d0d;
+    --gold:#c9a44c;
+    --gold-bright:#f0d27a;
+    --gold-deep:#8a6d2a;
+    --gold-soft:rgba(201,164,76,0.18);
+    --gold-line:rgba(201,164,76,0.35);
+    --ivory:#f5ecd2;
+    --text:#d8d8d8;
+    --text-mute:#8a8a8a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:#000;
+    color:var(--text);
+    font-family:'Inter','Helvetica Neue',Arial,sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(201,164,76,0.06), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(201,164,76,0.04), transparent 40%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:0 32px}
+
+  /* ===== Language toggle ===== */
+  body[data-lang="en"] .t-es{display:none}
+  body[data-lang="es"] .t-en{display:none}
+
+  /* ===== Floating controls ===== */
+  .controls{
+    position:fixed;
+    top:24px;right:24px;
+    z-index:1000;
+    display:flex;
+    gap:10px;
+  }
+  .ctrl-btn{
+    background:rgba(0,0,0,0.75);
+    border:1px solid var(--gold-line);
+    color:var(--gold-bright);
+    font-family:'Cinzel',serif;
+    font-size:11px;
+    letter-spacing:0.18em;
+    padding:10px 14px;
+    cursor:pointer;
+    backdrop-filter:blur(8px);
+    transition:all 0.3s ease;
+    text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;
+    border-radius:1px;
+  }
+  .ctrl-btn:hover{
+    background:var(--gold);
+    color:#000;
+    border-color:var(--gold);
+  }
+  .ctrl-btn .ico{
+    display:inline-block;
+    width:14px;height:14px;
+    position:relative;
+  }
+  /* Audio bars icon */
+  .audio-ico::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(to top,var(--gold-bright) 0,var(--gold-bright) 30%,transparent 30%) 0 100%/3px 100% no-repeat,
+      linear-gradient(to top,var(--gold-bright) 0,var(--gold-bright) 60%,transparent 60%) 5px 100%/3px 100% no-repeat,
+      linear-gradient(to top,var(--gold-bright) 0,var(--gold-bright) 45%,transparent 45%) 10px 100%/3px 100% no-repeat;
+  }
+  .ctrl-btn.muted .audio-ico::before{
+    background:
+      linear-gradient(to top,#666 0,#666 30%,transparent 30%) 0 100%/3px 100% no-repeat,
+      linear-gradient(to top,#666 0,#666 60%,transparent 60%) 5px 100%/3px 100% no-repeat,
+      linear-gradient(to top,#666 0,#666 45%,transparent 45%) 10px 100%/3px 100% no-repeat;
+  }
+  .ctrl-btn.muted{color:var(--text-mute)}
+  /* Audio pulsing animation when playing */
+  .ctrl-btn.playing .audio-ico{
+    animation:audioPulse 1.2s ease-in-out infinite;
+  }
+  @keyframes audioPulse{
+    0%,100%{transform:scaleY(1)}
+    50%{transform:scaleY(1.15)}
+  }
+
+  /* ===== HERO with video background ===== */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    padding:80px 24px;
+    overflow:hidden;
+  }
+  .hero-video{
+    position:absolute;
+    inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    z-index:0;
+    filter:saturate(1.05) brightness(0.92) contrast(1.05);
+  }
+  .hero-overlay{
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(180deg,
+        rgba(0,0,0,0.25) 0%,
+        rgba(0,0,0,0.40) 45%,
+        rgba(0,0,0,0.72) 100%);
+    z-index:1;
+  }
+  /* Side vignette to keep text readable without darkening the island */
+  .hero-overlay::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 70% 80% at center, transparent 30%, rgba(0,0,0,0.45) 100%);
+    pointer-events:none;
+  }
+  .hero-content{
+    position:relative;
+    z-index:2;
+    max-width:1100px;
+  }
+  .hero-logo{
+    width:120px;height:120px;
+    object-fit:contain;
+    margin-bottom:32px;
+    filter:drop-shadow(0 0 24px rgba(201,164,76,0.4));
+    animation:fadeDown 1.4s ease;
+  }
+  .hero h1{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    color:var(--gold-bright);
+    font-size:clamp(38px,6vw,86px);
+    letter-spacing:0.06em;
+    line-height:1.05;
+    margin-bottom:18px;
+    text-shadow:
+      0 2px 12px rgba(0,0,0,0.85),
+      0 0 60px rgba(201,164,76,0.45),
+      0 0 100px rgba(0,0,0,0.6);
+    animation:fadeUp 1.4s ease 0.4s both;
+  }
+  .hero h2{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-weight:400;
+    color:var(--ivory);
+    font-size:clamp(18px,2.4vw,28px);
+    letter-spacing:0.1em;
+    margin-bottom:40px;
+    text-shadow:0 2px 10px rgba(0,0,0,0.85);
+    animation:fadeUp 1.4s ease 0.6s both;
+  }
+  .hero-eyebrow{
+    font-family:'Cinzel',serif;
+    font-size:13px;
+    letter-spacing:0.5em;
+    color:var(--gold);
+    margin-bottom:24px;
+    text-transform:uppercase;
+    text-shadow:0 2px 8px rgba(0,0,0,0.9);
+    animation:fadeUp 1.4s ease 0.2s both;
+  }
+  .hero-sub{
+    font-family:'Inter',sans-serif;
+    font-weight:300;
+    color:var(--text);
+    max-width:760px;
+    margin:0 auto 48px;
+    font-size:15px;
+    line-height:1.9;
+    text-shadow:0 1px 6px rgba(0,0,0,0.9);
+    animation:fadeUp 1.4s ease 1s both;
+  }
+  .hero-stat .num,
+  .hero-stat .lbl{
+    text-shadow:0 2px 8px rgba(0,0,0,0.9);
+  }
+  .hero-line{
+    width:120px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    margin:0 auto 32px;
+    animation:expandLine 1.6s ease 0.8s both;
+  }
+  .hero-sub{
+    font-family:'Inter',sans-serif;
+    font-weight:300;
+    color:var(--text);
+    max-width:760px;
+    margin:0 auto 48px;
+    font-size:15px;
+    line-height:1.9;
+    animation:fadeUp 1.4s ease 1s both;
+  }
+  .hero-stats{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:48px;
+    animation:fadeUp 1.4s ease 1.2s both;
+  }
+  .hero-stat{text-align:center}
+  .hero-stat .num{
+    font-family:'Cinzel',serif;
+    font-size:34px;
+    color:var(--gold-bright);
+    font-weight:700;
+    letter-spacing:0.04em;
+  }
+  .hero-stat .lbl{
+    font-family:'Inter',sans-serif;
+    font-size:10px;
+    letter-spacing:0.3em;
+    color:var(--text-mute);
+    text-transform:uppercase;
+    margin-top:6px;
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:32px;
+    left:50%;
+    transform:translateX(-50%);
+    color:var(--gold);
+    font-family:'Cinzel',serif;
+    font-size:10px;
+    letter-spacing:0.4em;
+    text-transform:uppercase;
+    animation:bob 2.2s ease-in-out infinite;
+    z-index:2;
+  }
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes expandLine{from{width:0}to{width:120px}}
+  @keyframes bob{0%,100%{transform:translate(-50%,0);opacity:0.5}50%{transform:translate(-50%,8px);opacity:1}}
+
+  /* ===== SECTION ===== */
+  section{padding:96px 0;position:relative}
+  .section-head{text-align:center;margin-bottom:64px}
+  .section-kicker{
+    font-family:'Cinzel',serif;
+    font-size:11px;
+    letter-spacing:0.4em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:inline-block;
+    padding:6px 18px;
+    border:1px solid var(--gold-line);
+    border-radius:2px;
+  }
+  .section-title{
+    font-family:'Cinzel',serif;
+    font-size:clamp(28px,4vw,52px);
+    color:var(--gold-bright);
+    font-weight:600;
+    letter-spacing:0.04em;
+    line-height:1.15;
+    margin-bottom:14px;
+  }
+  .section-title em{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-weight:400;
+    color:var(--ivory);
+  }
+  .section-sub{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:18px;
+    color:var(--text-mute);
+    max-width:720px;
+    margin:0 auto;
+  }
+  .divider{
+    width:80px;height:1px;
+    background:var(--gold);
+    margin:24px auto 0;
+    position:relative;
+  }
+  .divider::before,.divider::after{
+    content:"";
+    position:absolute;
+    top:50%;transform:translateY(-50%);
+    width:6px;height:6px;
+    background:var(--gold);
+    border-radius:50%;
+  }
+  .divider::before{left:-12px}
+  .divider::after{right:-12px}
+
+  /* ===== SINGLE-LANGUAGE CONTENT CARD ===== */
+  .lang-card{
+    position:relative;
+    padding:36px 32px;
+    border:1px solid var(--gold-line);
+    background:linear-gradient(180deg,rgba(201,164,76,0.04),transparent 60%);
+    max-width:920px;
+    margin:0 auto;
+  }
+  .lang-card::before{
+    content:"";
+    position:absolute;
+    top:-1px;left:-1px;right:-1px;
+    height:3px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .lang-card h3{
+    font-family:'Cinzel',serif;
+    font-size:22px;
+    color:var(--gold-bright);
+    margin-bottom:18px;
+    font-weight:500;
+    letter-spacing:0.03em;
+    line-height:1.3;
+  }
+  .lang-card p{
+    font-size:14.5px;
+    color:var(--text);
+    margin-bottom:14px;
+    line-height:1.85;
+  }
+  .lang-card p strong, .lang-card p b{color:var(--gold-bright);font-weight:500}
+  .lang-card ul{list-style:none;margin:14px 0}
+  .lang-card ul li{
+    padding:8px 0 8px 24px;
+    position:relative;
+    font-size:14px;
+    line-height:1.7;
+    border-bottom:1px dashed rgba(201,164,76,0.12);
+  }
+  .lang-card ul li:last-child{border-bottom:none}
+  .lang-card ul li::before{
+    content:"◆";
+    position:absolute;
+    left:0;top:8px;
+    color:var(--gold);
+    font-size:9px;
+  }
+  .lang-card ul li b{color:var(--gold-bright);font-weight:500}
+
+  /* ===== STATS PANEL ===== */
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--gold-line);
+    margin:48px 0;
+    border:1px solid var(--gold-line);
+  }
+  .stat-cell{
+    background:#000;
+    padding:32px 24px;
+    text-align:center;
+  }
+  .stat-cell .v{
+    font-family:'Cinzel',serif;
+    font-size:30px;
+    color:var(--gold-bright);
+    font-weight:700;
+    line-height:1;
+    margin-bottom:8px;
+  }
+  .stat-cell .l{
+    font-size:11px;
+    letter-spacing:0.2em;
+    color:var(--text-mute);
+    text-transform:uppercase;
+  }
+
+  /* ===== IMAGE BLOCK ===== */
+  .image-block{
+    position:relative;
+    margin:64px 0;
+    overflow:hidden;
+    border:1px solid var(--gold-line);
+  }
+  .image-block img{
+    width:100%;
+    display:block;
+    filter:saturate(0.95) brightness(0.92);
+  }
+  .image-block .cap{
+    position:absolute;
+    bottom:0;left:0;right:0;
+    background:linear-gradient(transparent,rgba(0,0,0,0.92));
+    padding:32px 28px 22px;
+  }
+  .image-block .cap-eyebrow{
+    font-family:'Cinzel',serif;
+    font-size:10px;
+    letter-spacing:0.4em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .image-block .cap-title{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:22px;
+    color:var(--ivory);
+  }
+
+  /* ===== FINANCIAL DASHBOARD ===== */
+  .fin-layout{
+    display:grid;
+    grid-template-columns:0.85fr 1fr;
+    gap:48px;
+    align-items:center;
+    margin:48px auto;
+    max-width:1180px;
+  }
+  .fin-bono{
+    position:relative;
+    border:1px solid var(--gold-line);
+    overflow:hidden;
+    background:linear-gradient(180deg,rgba(201,164,76,0.06),transparent 80%);
+  }
+  .fin-bono img{
+    width:100%;
+    display:block;
+    filter:saturate(1.05) contrast(1.05);
+    transition:transform 0.8s ease;
+  }
+  .fin-bono:hover img{transform:scale(1.03)}
+  .fin-bono .bono-cap{
+    position:absolute;
+    bottom:0;left:0;right:0;
+    background:linear-gradient(transparent,rgba(0,0,0,0.92));
+    padding:24px 22px 18px;
+  }
+  .fin-bono .bono-eyebrow{
+    font-family:'Cinzel',serif;
+    font-size:10px;
+    letter-spacing:0.4em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .fin-bono .bono-title{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:18px;
+    color:var(--ivory);
+    line-height:1.4;
+  }
+  .fin-card{
+    border:1px solid var(--gold-line);
+    padding:36px;
+    background:linear-gradient(180deg,rgba(201,164,76,0.04),#000 70%);
+    position:relative;
+  }
+  @media (max-width:980px){
+    .fin-layout{grid-template-columns:1fr;gap:32px}
+    .fin-bono{max-width:520px;margin:0 auto}
+  }
+  .fin-card h4{
+    font-family:'Cinzel',serif;
+    color:var(--gold-bright);
+    font-size:16px;
+    letter-spacing:0.15em;
+    margin-bottom:24px;
+    text-transform:uppercase;
+    text-align:center;
+  }
+  .fin-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:14px 0;
+    border-bottom:1px solid rgba(201,164,76,0.12);
+  }
+  .fin-row:last-child{border-bottom:none}
+  .fin-row .label{font-size:13px;color:var(--text-mute);letter-spacing:0.05em}
+  .fin-row .value{
+    font-family:'Cinzel',serif;
+    color:var(--gold-bright);
+    font-size:18px;
+    font-weight:500;
+  }
+  .fin-row.hi .value{color:#fff;font-size:22px}
+  .fin-row.hi .label{color:var(--ivory)}
+
+  /* ===== PROCESS / PROTOCOL ===== */
+  .protocol-steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+    margin-top:48px;
+  }
+  .step{
+    position:relative;
+    padding:32px 24px 28px;
+    border:1px solid var(--gold-line);
+    background:linear-gradient(180deg,rgba(201,164,76,0.05),transparent);
+    text-align:center;
+  }
+  .step .stepnum{
+    position:absolute;
+    top:-18px;left:50%;
+    transform:translateX(-50%);
+    width:36px;height:36px;
+    background:#000;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Cinzel',serif;
+    color:var(--gold-bright);
+    font-size:14px;
+    font-weight:600;
+  }
+  .step h4{
+    font-family:'Cinzel',serif;
+    color:var(--gold-bright);
+    font-size:13px;
+    letter-spacing:0.1em;
+    margin:8px 0 14px;
+    text-transform:uppercase;
+    line-height:1.4;
+  }
+  .step p{
+    font-size:12.5px;
+    color:var(--text);
+    line-height:1.7;
+  }
+
+  /* ===== PROS / CONS ===== */
+  .procon{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+    margin-top:32px;
+    max-width:1100px;
+    margin-left:auto;margin-right:auto;
+  }
+  .pc-card{
+    border:1px solid var(--gold-line);
+    padding:32px;
+    background:linear-gradient(180deg,rgba(201,164,76,0.03),transparent);
+  }
+  .pc-card h4{
+    font-family:'Cinzel',serif;
+    font-size:18px;
+    color:var(--gold-bright);
+    margin-bottom:24px;
+    letter-spacing:0.08em;
+    text-align:center;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--gold-line);
+  }
+  .pc-card ul{list-style:none;margin-top:0}
+  .pc-card ul li{
+    padding:12px 0 12px 28px;
+    position:relative;
+    font-size:13.5px;
+    line-height:1.7;
+    border-bottom:1px dashed rgba(201,164,76,0.1);
+  }
+  .pc-card ul li:last-child{border-bottom:none}
+  .pc-card.pro ul li::before{
+    content:"+";
+    position:absolute;left:0;top:11px;
+    color:var(--gold-bright);
+    font-weight:700;
+    font-size:16px;
+  }
+  .pc-card.con ul li::before{
+    content:"–";
+    position:absolute;left:0;top:11px;
+    color:#9a7a2a;
+    font-weight:700;
+    font-size:18px;
+  }
+  .pc-card ul li b{color:var(--gold-bright);font-weight:500}
+
+  /* ===== LEGAL CARDS ===== */
+  .legal-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+    margin-top:48px;
+  }
+  .legal-card{
+    border:1px solid var(--gold-line);
+    padding:32px 26px;
+    background:linear-gradient(180deg,rgba(201,164,76,0.04),transparent);
+    text-align:center;
+  }
+  .legal-card .ic{
+    font-family:'Cinzel',serif;
+    width:60px;height:60px;
+    margin:0 auto 18px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold-bright);
+    font-size:18px;
+    font-weight:600;
+  }
+  .legal-card h4{
+    font-family:'Cinzel',serif;
+    font-size:14px;
+    color:var(--gold-bright);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .legal-card .it{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--ivory);
+    font-size:15px;
+    margin-bottom:14px;
+  }
+  .legal-card p{
+    font-size:13px;
+    color:var(--text);
+    line-height:1.7;
+  }
+  .legal-card .ref{
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid rgba(201,164,76,0.15);
+    font-family:'Cinzel',serif;
+    font-size:10px;
+    letter-spacing:0.2em;
+    color:var(--gold);
+  }
+
+  /* ===== WORLD MAP ===== */
+  .map-section{
+    padding:96px 0;
+    background:linear-gradient(180deg,#000 0%,#0a0a0a 50%,#000 100%);
+    text-align:center;
+  }
+  .map-section img{
+    max-width:100%;
+    margin:32px 0;
+    border:1px solid var(--gold-line);
+  }
+  .map-cities{
+    display:flex;flex-wrap:wrap;justify-content:center;
+    gap:14px 32px;
+    margin-top:24px;
+  }
+  .map-cities span{
+    font-family:'Cinzel',serif;
+    font-size:12px;
+    letter-spacing:0.25em;
+    color:var(--gold);
+    text-transform:uppercase;
+    position:relative;
+    padding-left:16px;
+  }
+  .map-cities span::before{
+    content:"";
+    position:absolute;
+    left:0;top:50%;transform:translateY(-50%);
+    width:6px;height:6px;
+    background:var(--gold-bright);
+    border-radius:50%;
+    box-shadow:0 0 8px var(--gold);
+  }
+
+  /* ===== TWO COLUMN TEXT ===== */
+  .two-col-img{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:center;
+    margin:48px 0;
+  }
+  .two-col-img .txt h3{
+    font-family:'Cinzel',serif;
+    color:var(--gold-bright);
+    font-size:24px;
+    margin-bottom:8px;
+    letter-spacing:0.05em;
+  }
+  .two-col-img .txt .it{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--ivory);
+    font-size:18px;
+    margin-bottom:18px;
+  }
+  .two-col-img .txt p{
+    font-size:14.5px;
+    color:var(--text);
+    margin-bottom:14px;
+    line-height:1.85;
+  }
+  .two-col-img .img-box{
+    border:1px solid var(--gold-line);
+    overflow:hidden;
+  }
+  .two-col-img .img-box img{
+    width:100%;display:block;
+    filter:saturate(0.95);
+  }
+
+  /* ===== QUOTE ===== */
+  .quote-block{
+    margin:64px auto;
+    padding:48px 32px;
+    text-align:center;
+    border-top:1px solid var(--gold-line);
+    border-bottom:1px solid var(--gold-line);
+    position:relative;
+    max-width:1000px;
+  }
+  .quote-block::before,.quote-block::after{
+    content:"❖";
+    position:absolute;
+    top:-12px;left:50%;
+    transform:translateX(-50%);
+    background:#000;
+    color:var(--gold);
+    padding:0 12px;
+    font-size:18px;
+  }
+  .quote-block::after{top:auto;bottom:-12px}
+  .quote-block blockquote{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(20px,2.4vw,30px);
+    color:var(--ivory);
+    line-height:1.5;
+    max-width:900px;
+    margin:0 auto;
+  }
+  .quote-block cite{
+    display:block;
+    margin-top:20px;
+    font-family:'Cinzel',serif;
+    font-size:11px;
+    letter-spacing:0.3em;
+    color:var(--gold);
+    text-transform:uppercase;
+    font-style:normal;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:#000;
+    padding:80px 0 40px;
+    border-top:1px solid var(--gold-line);
+    text-align:center;
+    position:relative;
+  }
+  footer .footer-logo{
+    width:80px;height:80px;
+    margin:0 auto 24px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 16px rgba(201,164,76,0.4));
+  }
+  footer .copyright{
+    font-family:'Cinzel',serif;
+    font-size:13px;
+    letter-spacing:0.25em;
+    color:var(--gold-bright);
+    text-transform:uppercase;
+    line-height:1.7;
+    font-weight:500;
+  }
+  footer .copyright .yr{
+    display:block;
+    font-size:20px;
+    margin-bottom:8px;
+    letter-spacing:0.3em;
+  }
+  footer .copyright .by{
+    display:block;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:14px;
+    color:var(--gold);
+    letter-spacing:0.15em;
+    text-transform:none;
+    margin-top:6px;
+  }
+  footer .meta{
+    margin-top:32px;
+    padding-top:32px;
+    border-top:1px solid rgba(201,164,76,0.15);
+    font-size:11px;
+    letter-spacing:0.15em;
+    color:var(--text-mute);
+    text-transform:uppercase;
+  }
+  footer .meta span{color:var(--gold);margin:0 12px}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:980px){
+    .two-col-img{grid-template-columns:1fr}
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .protocol-steps,.legal-grid{grid-template-columns:1fr 1fr}
+    .hero-stats{gap:24px}
+    .procon{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 18px}
+    section{padding:64px 0}
+    .stats-grid,.protocol-steps,.legal-grid{grid-template-columns:1fr}
+    .lang-card{padding:24px 20px}
+    .fin-card,.pc-card{padding:24px 20px}
+    .hero{padding:60px 16px}
+    .controls{top:14px;right:14px}
+    .ctrl-btn{font-size:10px;padding:8px 10px}
+  }
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+  /* Welcome audio prompt */
+  .audio-prompt{
+    position:fixed;
+    bottom:24px;left:50%;
+    transform:translateX(-50%);
+    background:rgba(0,0,0,0.9);
+    border:1px solid var(--gold);
+    color:var(--gold-bright);
+    padding:14px 24px;
+    font-family:'Cinzel',serif;
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    cursor:pointer;
+    z-index:1001;
+    backdrop-filter:blur(10px);
+    transition:all 0.4s ease;
+    animation:promptFade 0.6s ease 1.5s both;
+  }
+  .audio-prompt:hover{background:var(--gold);color:#000}
+  .audio-prompt.hidden{
+    opacity:0;
+    pointer-events:none;
+    transform:translate(-50%,20px);
+  }
+  @keyframes promptFade{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+</style>
+</head>
+<body data-lang="es">
+
+<!-- ===== FLOATING CONTROLS ===== -->
+<div class="controls">
+  <button class="ctrl-btn" id="langToggle" title="Switch language / Cambiar idioma">
+    <span class="t-es">EN</span>
+    <span class="t-en">ES</span>
+  </button>
+  <button class="ctrl-btn muted" id="audioToggle" title="Ambient music / Música ambiental">
+    <span class="ico audio-ico"></span>
+    <span class="t-es">Audio</span>
+    <span class="t-en">Audio</span>
+  </button>
+</div>
+
+<!-- ===== WELCOME AUDIO PROMPT ===== -->
+<div class="audio-prompt" id="audioPrompt">
+  <span class="t-es">▶ Activar música ambiental</span>
+  <span class="t-en">▶ Play ambient music</span>
+</div>
+
+<!-- ===== AMBIENT AUDIO (hidden) ===== -->
+<audio id="bgAudio" loop preload="auto">
+  <source src="music/wheel%20of%20time.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== HERO with video background ===== -->
+<header class="hero">
+  <video class="hero-video" autoplay muted loop playsinline poster="images/ECORESORT.PNG">
+    <source src="video/porcaday1.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <img src="images/LOGO.PNG" alt="TAKYMA Logo" class="hero-logo">
+    <div class="hero-eyebrow">TAKYMA · Investment Pioneer</div>
+    <h1>SANTUARIO<br>LA PORCADA</h1>
+    <h2>
+      <span class="t-es">El Instrumento Fiduciario Panameño</span>
+      <span class="t-en">The Panamanian Fiduciary Instrument</span>
+    </h2>
+    <div class="hero-line"></div>
+    <p class="hero-sub">
+      <span class="t-es">Una estructura fiduciaria de grado institucional que blinda USD 1.250 millones en capital de membresía, rige la liberación escalonada del CAPEX por hitos y otorga a los inversores UHNWI segregación patrimonial absoluta bajo la legislación panameña.</span>
+      <span class="t-en">An institutional-grade escrow &amp; disbursement trust that protects USD 1.25 billion in membership capital, governs milestone-based CAPEX release, and grants UHNWI investors absolute asset segregation under Panamanian law.</span>
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5,000</div><div class="lbl"><span class="t-es">Membresías</span><span class="t-en">Memberships</span></div></div>
+      <div class="hero-stat"><div class="num">$1.25B</div><div class="lbl"><span class="t-es">Bruto</span><span class="t-en">Gross Raise</span></div></div>
+      <div class="hero-stat"><div class="num">$1.00B</div><div class="lbl"><span class="t-es">Caja Neta</span><span class="t-en">Net Trust</span></div></div>
+      <div class="hero-stat"><div class="num">347 ha</div><div class="lbl"><span class="t-es">Isla Pacífico</span><span class="t-en">Pacific Island</span></div></div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span class="t-es">Deslizar</span>
+    <span class="t-en">Scroll</span>
+  </div>
+</header>
+
+<!-- ===== SECTION 1 · EXECUTIVE OVERVIEW ===== -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-kicker"><span class="t-es">I · Visión General</span><span class="t-en">I · Executive Overview</span></span>
+      <h2 class="section-title">
+        <span class="t-es">El Fideicomiso como Llave Maestra</span>
+        <span class="t-en">The Trust as the Master Key</span>
+      </h2>
+      <p class="section-sub">
+        <span class="t-es">Un fideicomiso panameño diseñado como un reloj suizo para equilibrar la liquidez del promotor y la protección del inversor UHNWI.</span>
+        <span class="t-en">A Panamanian trust engineered like a Swiss clock to balance promoter liquidity and UHNWI protection.</span>
+      </p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="two-col-img reveal">
+      <div class="txt">
+        <h3><span class="t-es">Isla La Porcada</span><span class="t-en">La Porcada Island</span></h3>
+        <p class="it"><span class="t-es">El Santuario del Pacífico</span><span class="t-en">The Pacific Sanctuary</span></p>
+        <p>
+          <span class="t-es"><b>347 hectáreas</b> de absoluta soberanía insular y privacidad en Chiriquí, Panamá, diseñadas para un círculo exclusivo de <b>5,000 líderes globales</b>. Una oportunidad institucional sin precedentes para clientes UHNWI a través de la banca privada.</span>
+          <span class="t-en"><b>347 hectares</b> of absolute insular sovereignty and privacy in Chiriquí, Panama, designed for an exclusive circle of <b>5,000 global leaders</b>. An institutional opportunity without precedent for UHNWI clients via private banking channels in Zürich, Geneva, London and Miami.</span>
+        </p>
+        <p>
+          <span class="t-es">El fideicomiso panameño es el núcleo de blindaje institucional y la llave maestra de financiación. Al estructurar el proyecto bajo la <b>Ley 1 de 5 de enero de 1997</b> sobre fideicomisos y la <b>Ley 32 de 1927</b> sobre sociedades anónimas, el modelo adquiere una seguridad jurídica de nivel internacional.</span>
+          <span class="t-en">The Panamanian trust is the institutional shielding core and the financing master key. Structuring the project under <b>Law 1 of January 5, 1997</b> on trusts and <b>Law 32 of 1927</b> on corporations grants the model international-grade legal certainty.</span>
+        </p>
+      </div>
+      <div class="img-box">
+        <img src="images/ECORESORT.PNG" alt="La Porcada EcoResort">
+      </div>
+    </div>
+
+    <div class="two-col-img reveal">
+      <div class="img-box">
+        <img src="images/MEMBEACH.PNG" alt="Bucolic Beach">
+      </div>
+      <div class="txt">
+        <h3><span class="t-es">El Santuario del Pacífico</span><span class="t-en">A Private Domain</span></h3>
+        <p class="it"><span class="t-es">Un dominio privado para 5.000 líderes globales</span><span class="t-en">For 5,000 Global Leaders</span></p>
+        <p>
+          <span class="t-es">Una oportunidad institucional sin precedentes para clientes UHNWI a través de canales de banca privada en Zúrich, Ginebra, Londres y Miami. El fideicomiso panameño es el núcleo de blindaje institucional y la llave maestra de financiación del Santuario.</span>
+          <span class="t-en">An institutional opportunity without precedent for UHNWI clients through private banking channels in Zürich, Geneva, London and Miami. The Panamanian trust is the institutional shielding core and the financing master key of the Sanctuary.</span>
+        </p>
+        <p>
+          <span class="t-es">Al estructurar el proyecto bajo la <b>Ley 1 de 1997</b> sobre fideicomisos y la <b>Ley 32 de 1927</b> sobre sociedades anónimas, el modelo adquiere una seguridad jurídica de nivel internacional que opera como un reloj suizo para equilibrar los intereses del promotor y de los inversores.</span>
+          <span class="t-en">By structuring the project under <b>Law 1 of 1997</b> on trusts and <b>Law 32 of 1927</b> on corporations, the model gains international-grade legal certainty that operates like a Swiss clock to balance the interests of the promoter and of the investors.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="quote-block reveal">
+      <blockquote>
+        <span class="t-es">"Un fideicomiso no es un contrato — es una envolvente soberana que convierte el capital en propósito, y el propósito en legado protegido."</span>
+        <span class="t-en">"A trust is not a contract — it is a sovereign envelope that converts capital into purpose, and purpose into protected legacy."</span>
+      </blockquote>
+      <cite>— TAKYMA Investment Pioneer · Private Placement Memorandum</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2 · FINANCIAL ARCHITECTURE ===== -->
+<section style="background:linear-gradient(180deg,#000 0%,#0a0a0a 50%,#000 100%)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-kicker"><span class="t-es">II · Arquitectura Financiera</span><span class="t-en">II · Financial Architecture</span></span>
+      <h2 class="section-title">
+        <span class="t-es">Arquitectura del Capital</span>
+        <span class="t-en">Capital Architecture</span>
+      </h2>
+      <p class="section-sub">
+        <span class="t-es">Base financiera validada — cifras en USD auditadas para la emisión de Fase 0 de 5.000 Títulos Executive.</span>
+        <span class="t-en">Validated financial baseline — USD figures audited for the Phase 0 issuance of 5,000 Executive Titles.</span>
+      </p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="stats-grid reveal">
+      <div class="stat-cell"><div class="v">$1.25B</div><div class="l"><span class="t-es">Recaudación Bruta</span><span class="t-en">Gross Raised</span></div></div>
+      <div class="stat-cell"><div class="v">$250M</div><div class="l"><span class="t-es">Comisiones Canal</span><span class="t-en">Channel Fees</span></div></div>
+      <div class="stat-cell"><div class="v">$1.00B</div><div class="l"><span class="t-es">Caja Neta Fid.</span><span class="t-en">Net Trust Cash</span></div></div>
+      <div class="stat-cell"><div class="v">$260M</div><div class="l"><span class="t-es">Excedente CAPEX</span><span class="t-en">Post-CAPEX</span></div></div>
+    </div>
+
+    <div class="fin-layout reveal">
+      <div class="fin-bono">
+        <img src="images/BONOPORCADA.PNG" alt="Bono La Porcada · Título Executive">
+        <div class="bono-cap">
+          <div class="bono-eyebrow">Bono Porcada · Título Executive</div>
+          <div class="bono-title">
+            <span class="t-es">Instrumento fiduciario nominativo · denominación USD 250.000</span>
+            <span class="t-en">Nominative fiduciary instrument · USD 250,000 denomination</span>
+          </div>
+        </div>
+      </div>
+      <div class="fin-card">
+        <h4>
+          <span class="t-es">Estructura de Capital</span>
+          <span class="t-en">Capital Structure</span>
+        </h4>
+        <div class="fin-row"><span class="label"><span class="t-es">Membresías emitidas</span><span class="t-en">Memberships issued</span></span><span class="value">5,000</span></div>
+        <div class="fin-row"><span class="label"><span class="t-es">Initiation Fee por título</span><span class="t-en">Initiation Fee per title</span></span><span class="value">$250,000</span></div>
+        <div class="fin-row"><span class="label"><span class="t-es">Bono de canal (20%)</span><span class="t-en">Channel placement fee (20%)</span></span><span class="value">$50,000</span></div>
+        <div class="fin-row"><span class="label"><span class="t-es">Aporte neto al fideicomiso</span><span class="t-en">Net contribution to trust</span></span><span class="value">$200,000</span></div>
+        <div class="fin-row hi"><span class="label"><span class="t-es">Recaudación bruta</span><span class="t-en">Gross raise</span></span><span class="value">$1,250,000,000</span></div>
+        <div class="fin-row hi"><span class="label"><span class="t-es">Comisiones de canal</span><span class="t-en">Channel fees</span></span><span class="value">$250,000,000</span></div>
+        <div class="fin-row hi"><span class="label"><span class="t-es">Caja neta promotora (Fase 0)</span><span class="t-en">Net promoter cash (Phase 0)</span></span><span class="value">$1,000,000,000</span></div>
+        <div class="fin-row hi"><span class="label"><span class="t-es">CAPEX total del proyecto</span><span class="t-en">Total project CAPEX</span></span><span class="value">$739,740,000</span></div>
+        <div class="fin-row hi"><span class="label"><span class="t-es">Excedente post-CAPEX</span><span class="t-en">Post-CAPEX surplus</span></span><span class="value">$260,260,000</span></div>
+      </div>
+    </div>
+
+    <div class="image-block reveal">
+      <img src="images/MEMEXCUTIVE.PNG" alt="Executive Membership Title">
+      <div class="cap">
+        <div class="cap-eyebrow"><span class="t-es">Título Executive</span><span class="t-en">Executive Membership Title</span></div>
+        <div class="cap-title">
+          <span class="t-es">Los 5,000 títulos nominativos que financian el Santuario</span>
+          <span class="t-en">The 5,000 nominative titles that fund the Sanctuary</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 3 · LEGAL FRAMEWORK ===== -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-kicker"><span class="t-es">III · Marco Jurídico</span><span class="t-en">III · Legal Framework</span></span>
+      <h2 class="section-title">
+        <span class="t-es">Fundamento Fiduciario Panameño</span>
+        <span class="t-en">Panamanian Trust Foundation</span>
+      </h2>
+      <p class="section-sub">
+        <span class="t-es">Bajo la Ley 1 de 1997 y la Ley 32 de 1927 — una jurisdicción de seguridad jurídica de nivel internacional.</span>
+        <span class="t-en">Under Law 1 of 1997 and Law 32 of 1927 — a jurisdiction of international-grade legal certainty.</span>
+      </p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="legal-grid reveal">
+      <div class="legal-card">
+        <div class="ic">§11</div>
+        <h4><span class="t-es">Segregación Absoluta</span><span class="t-en">Absolute Segregation</span></h4>
+        <div class="it"><span class="t-es">Segregación Patrimonial Absoluta</span><span class="t-en">Asset Autonomy</span></div>
+        <p>
+          <span class="t-es">Bienes y fondos fideicomitidos constituyen un patrimonio autónomo, separado del fiduciario, del promotor y de los beneficiarios.</span>
+          <span class="t-en">Trust assets form an autonomous estate, separate from the fiduciary, promoter and beneficiaries.</span>
+        </p>
+        <div class="ref">Art. 11 · Ley 1 / 1997</div>
+      </div>
+      <div class="legal-card">
+        <div class="ic">§</div>
+        <h4><span class="t-es">Inembargabilidad</span><span class="t-en">Unattachability</span></h4>
+        <div class="it"><span class="t-es">Inembargabilidad</span><span class="t-en">Creditor Shield</span></div>
+        <p>
+          <span class="t-es">Los activos del fideicomiso no pueden ser perseguidos ni embargados por los acreedores particulares del promotor ni por deudas ajenas a la operativa de la isla.</span>
+          <span class="t-en">Trust assets cannot be attached by the promoter's creditors or debts unrelated to island operations.</span>
+        </p>
+        <div class="ref"><span class="t-es">Protección de Activos</span><span class="t-en">Asset Protection</span></div>
+      </div>
+      <div class="legal-card">
+        <div class="ic">§</div>
+        <h4><span class="t-es">Secreto Fiduciario</span><span class="t-en">Fiduciary Secrecy</span></h4>
+        <div class="it"><span class="t-es">Secreto Fiduciario</span><span class="t-en">Confidentiality</span></div>
+        <p>
+          <span class="t-es">Las fiduciarias panameñas están blindadas por estrictas normas de confidencialidad equiparables al secreto bancario, protegiendo la identidad de los titulares.</span>
+          <span class="t-en">Fiduciaries are shielded by confidentiality akin to banking secrecy, protecting holders' identity.</span>
+        </p>
+        <div class="ref"><span class="t-es">Confidencialidad</span><span class="t-en">Confidentiality</span></div>
+      </div>
+    </div>
+
+    <div class="lang-card reveal" style="margin-top:48px">
+      <h3>
+        <span class="t-es">Marco y Seguridad Jurídica</span>
+        <span class="t-en">Framework &amp; Legal Certainty</span>
+      </h3>
+      <p>
+        <span class="t-es">En Panamá, el fideicomiso mercantil es un contrato de estricto cumplimiento donde el <b>constituyente transfiere bienes a un fiduciario</b>. En proyectos de esta magnitud, el fiduciario suele ser un <b>banco de licencia general</b> o una fiduciaria regulada por la <b>Superintendencia de Bancos de Panamá (SBP)</b>.</span>
+        <span class="t-en">In Panama, the mercantile trust is a contract of strict performance where the <b>settlor transfers assets to a fiduciary</b>. In projects of this magnitude, the fiduciary is typically a <b>general-license bank</b> or a trust company regulated by the <b>Superintendency of Banks of Panama (SBP)</b>.</span>
+      </p>
+      <ul>
+        <li><span class="t-es"><b>Segregación patrimonial absoluta</b> — los fondos forman un patrimonio autónomo.</span><span class="t-en"><b>Absolute asset segregation</b> — funds form an autonomous estate.</span></li>
+        <li><span class="t-es"><b>Inembargabilidad</b> frente a acreedores del promotor o del fiduciario.</span><span class="t-en"><b>Unattachability</b> against the promoter's or fiduciary's creditors.</span></li>
+        <li><span class="t-es"><b>Secreto fiduciario</b> equiparable al secreto bancario panameño.</span><span class="t-en"><b>Fiduciary secrecy</b> comparable to Panamanian banking secrecy.</span></li>
+        <li><span class="t-es"><b>Supervisión prudencial</b> por la SBP bajo estándares internacionales.</span><span class="t-en"><b>Prudential supervision</b> by the SBP under international standards.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 4 · PROMOTER ===== -->
+<section style="background:linear-gradient(180deg,#000 0%,#0a0a0a 50%,#000 100%)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-kicker"><span class="t-es">IV · Posición del Promotor</span><span class="t-en">IV · Promoter Standing</span></span>
+      <h2 class="section-title">
+        <span class="t-es">Ventajas e Inconvenientes del Promotor</span>
+        <span class="t-en">Promoter Advantages &amp; Trade-offs</span>
+      </h2>
+      <p class="section-sub">
+        <span class="t-es">USD 1.000 millones en caja de Fase 0 entran al fideicomiso como un patrimonio blindado y gobernado por hitos.</span>
+        <span class="t-en">USD 1.0 billion in Phase-0 cash enters the trust as a shielded, milestone-governed estate.</span>
+      </p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="procon reveal">
+      <div class="pc-card pro">
+        <h4><span class="t-es">Ventajas</span><span class="t-en">Advantages</span></h4>
+        <ul>
+          <li><span class="t-es"><b>Blindaje de los Fondos (Fase 0)</b> — los USD 1.250 M recaudados por los 5.000 títulos entran directamente al fideicomiso, protegidos de contingencias fiscales o embargos externos del grupo promotor.</span><span class="t-en"><b>Phase-0 cash shielding</b> — the USD 1.25 B raised from the 5,000 titles flows directly into the trust, protected from fiscal contingencies or external attachments against the promoter group.</span></li>
+          <li><span class="t-es"><b>Independencia de la deuda bancaria tradicional</b> — al autofinanciar el desarrollo mediante la preventa fiduciaria de títulos, se elimina el riesgo de tipo de interés y las ataduras de los covenants de la banca comercial.</span><span class="t-en"><b>Independence from traditional bank debt</b> — self-financing through the fiduciary pre-sale of titles eliminates interest-rate risk and the covenants of commercial banking.</span></li>
+          <li><span class="t-es"><b>Control operativo centralizado</b> — la fiduciaria actúa como agente neutral que ejecuta pagos a contratistas y operadores hoteleros (ej. AMAN o COMO) conforme a los hitos del Plan Director.</span><span class="t-en"><b>Centralised operational control</b> — the fiduciary acts as a neutral agent, executing payments to contractors and hotel operators (e.g. AMAN or COMO) per the Master Plan milestones.</span></li>
+          <li><span class="t-es"><b>Máxima transparencia</b> ante inversores institucionales — refuerza la comercialización masiva de los títulos.</span><span class="t-en"><b>Maximum transparency</b> before institutional investors — reinforces mass placement of titles.</span></li>
+        </ul>
+      </div>
+      <div class="pc-card con">
+        <h4><span class="t-es">Inconvenientes</span><span class="t-en">Trade-offs</span></h4>
+        <ul>
+          <li><span class="t-es"><b>Rigidez contractual inicial</b> — una vez constituido el fideicomiso, modificar las reglas de gobernanza o los destinos de caja requiere el acuerdo formal del comité técnico del fideicomiso.</span><span class="t-en"><b>Initial contractual rigidity</b> — once the trust is constituted, modifying governance rules or cash destinations requires the formal agreement of the trust's technical committee.</span></li>
+          <li><span class="t-es"><b>Costes de estructuración y supervisión</b> — honorarios legales de primer nivel en Panamá y comisiones fiduciarias anuales proporcionales al volumen administrado, aunque marginales frente a los USD 1.000 M netos recaudados.</span><span class="t-en"><b>Structuring &amp; supervision costs</b> — top-tier Panamanian legal fees and annual fiduciary commissions proportional to the volume administered, though marginal against the USD 1.0 B net raised.</span></li>
+          <li><span class="t-es"><b>Fiscalización estricta de los gastos</b> — cada dólar destinado al CAPEX debe justificarse y auditarse mediante hitos constructivos supervisados por interventores independientes.</span><span class="t-en"><b>Strict expenditure oversight</b> — every dollar allocated to CAPEX must be justified and audited through construction milestones supervised by independent inspectors.</span></li>
+          <li><span class="t-es"><b>Complejidad operativa inicial</b> — coordinación jurídica permanente entre asesores del promotor, la fiduciaria y los equipos legales internacionales durante la emisión de los títulos.</span><span class="t-en"><b>Initial operational complexity</b> — permanent legal coordination between the promoter's advisors, the fiduciary and the international legal teams during title issuance.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 5 · INVESTOR ===== -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-kicker"><span class="t-es">V · Posición del Inversor</span><span class="t-en">V · Investor Standing</span></span>
+      <h2 class="section-title">
+        <span class="t-es">Posición del Inversor UHNWI</span>
+        <span class="t-en">UHNWI &amp; Family Office Position</span>
+      </h2>
+      <p class="section-sub">
+        <span class="t-es">Protección de activos, planificación sucesoria y un suelo de liquidez garantizado de USD 150.000.</span>
+        <span class="t-en">Asset protection, succession planning and a guaranteed USD 150,000 liquidity floor.</span>
+      </p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="procon reveal">
+      <div class="pc-card pro">
+        <h4><span class="t-es">Ventajas del Inversor</span><span class="t-en">Investor Advantages</span></h4>
+        <ul>
+          <li><span class="t-es"><b>Protección anti-litigio y privacidad</b> — ante reclamaciones legales o embargos en los países de origen, el título de membresía y los fondos asociados están resguardados bajo la jurisdicción panameña, lejos del alcance de tribunales extranjeros (salvo delitos graves tipificados por tratados internacionales).</span><span class="t-en"><b>Anti-litigation protection &amp; privacy</b> — against legal claims or attachments in the investor's home country, the membership title and associated funds are safeguarded under Panamanian jurisdiction, beyond the reach of foreign courts (except serious crimes defined by international judicial assistance treaties).</span></li>
+          <li><span class="t-es"><b>Suelo de liquidez garantizado (Buyback Floor)</b> — el fideicomiso asegura contractualmente que el fondo de recompra de USD 150.000 esté dotado y separado, garantizando un colchón de salida.</span><span class="t-en"><b>Guaranteed liquidity floor (Buyback Floor)</b> — the trust contractually ensures that the USD 150,000 buyback fund is endowed and segregated, guaranteeing an exit cushion.</span></li>
+          <li><span class="t-es"><b>Transparencia en el uso de cuotas</b> — las cuotas anuales de mantenimiento (USD 50.000/año) se auditan y destinan exclusivamente a la excelencia operativa y seguridad del Santuario.</span><span class="t-en"><b>Transparency in fee usage</b> — annual maintenance fees (USD 50,000/year) are audited and allocated exclusively to operational excellence and security of the Sanctuary.</span></li>
+          <li><span class="t-es"><b>Planificación sucesoria eficiente</b> — el fideicomiso permite estructurar la gobernanza familiar con sucesores claros y reglas de uso rotativo, sin fricciones legales.</span><span class="t-en"><b>Efficient succession planning</b> — the trust enables structuring family governance with clear successors and rotating-use rules, without legal friction.</span></li>
+          <li><span class="t-es"><b>Blindaje patrimonial avanzado</b> — los activos quedan segregados del patrimonio personal del inversor ante demandas civiles o contingencias comerciales.</span><span class="t-en"><b>Advanced asset protection</b> — assets are segregated from the investor's personal estate against civil suits or commercial contingencies.</span></li>
+        </ul>
+      </div>
+      <div class="pc-card con">
+        <h4><span class="t-es">Inconvenientes del Inversor</span><span class="t-en">Investor Trade-offs</span></h4>
+        <ul>
+          <li><span class="t-es"><b>Jurisdicción extranjera</b> — ante cualquier disputa legal, el inversor debe litigar bajo las leyes de la República de Panamá y en tribunales panameños (o mediante arbitraje internacional estipulado en el contrato), lo que implica distancia geográfica y costes procesales locales.</span><span class="t-en"><b>Foreign jurisdiction</b> — in any legal dispute, the investor must litigate under the laws of the Republic of Panama in Panamanian courts (or via international arbitration stipulated in the contract), implying geographic distance and local procedural costs.</span></li>
+          <li><span class="t-es"><b>Inalienabilidad en mercado abierto</b> — al ser títulos nominativos estrictamente cerrados y controlados por el Comité de Admisión, el inversor no puede revender libremente su membresía en un mercado secundario público, dependiente de la aprobación del fideicomiso.</span><span class="t-en"><b>Inalienability on the open market</b> — as strictly closed nominative titles controlled by the Admissions Committee, the investor cannot freely resell their membership on a public secondary market, dependent on trust approval.</span></li>
+          <li><span class="t-es"><b>Atribución fiscal en el país de residencia (CFC / Grandfathering)</b> — aunque Panamá no grave rentas extranjeras, las autoridades fiscales del país de residencia pueden considerar el fideicomiso como estructura transparente (grantor trust) u obligar a declarar bajo normativas CFC.</span><span class="t-en"><b>Tax attribution in country of residence (CFC / Grandfathering)</b> — although Panama does not tax foreign income, the tax authorities of the residence country may consider the trust a transparent structure (grantor trust) or require declaration under CFC rules.</span></li>
+          <li><span class="t-es"><b>Costes de estructuración y mantenimiento</b> — honorarios de administración anual y costes legales recurrentes que exigen un patrimonio de entrada elevado.</span><span class="t-en"><b>Structuring &amp; maintenance costs</b> — annual administration fees and recurring legal costs that require a high entry-level estate.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="image-block reveal">
+      <img src="images/FAMILY_OFFICES.PNG" alt="Family Offices Worldwide Map">
+      <div class="cap">
+        <div class="cap-eyebrow"><span class="t-es">Canales de Private Placement</span><span class="t-en">Private Placement Channels</span></div>
+        <div class="cap-title">
+          <span class="t-es">Zúrich · Ginebra · Londres · Miami — las cuatro puertas fiduciarias al Santuario</span>
+          <span class="t-en">Zurich · Geneva · London · Miami — the four fiduciary gateways to the Sanctuary</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-cities reveal">
+      <span>Zürich</span>
+      <span>Geneva</span>
+      <span>London</span>
+      <span>Miami</span>
+      <span>Singapore</span>
+      <span>Dubai</span>
+      <span>Hong Kong</span>
+      <span>New York</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 6 · WORLD MAP ===== -->
+<section class="map-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-kicker"><span class="t-es">VI · Posición Global</span><span class="t-en">VI · Global Position</span></span>
+      <h2 class="section-title">
+        <span class="t-es">La Porcada en el Mundo</span>
+        <span class="t-en">La Porcada in the World</span>
+      </h2>
+      <p class="section-sub">
+        <span class="t-es">Una isla de 347 hectáreas en el Golfo de Chiriquí — un nodo estratégico del Pacífico para una comunidad UHNWI global.</span>
+        <span class="t-en">An island of 347 hectares in the Gulf of Chiriquí — a strategic Pacific node for a global UHNWI community.</span>
+      </p>
+      <div class="divider"></div>
+    </div>
+    <img src="images/PORCADAMUNDO.PNG" alt="La Porcada World Map" class="reveal" style="max-width:560px">
+    <p class="reveal" style="max-width:760px;margin:32px auto 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--ivory)">
+      <span class="t-es">Desde la costa pacífica de Panamá hasta las salas de banca privada de Zúrich, Ginebra, Londres y Miami — el instrumento fiduciario canaliza el capital global hacia un único santuario insular protegido.</span>
+      <span class="t-en">From the Pacific coast of Panama to the private banking rooms of Zürich, Geneva, London and Miami — the fiduciary instrument channels global capital into a single, protected island sanctuary.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ===== SECTION 7 · OPERATIONAL PROTOCOL ===== -->
+<section style="background:linear-gradient(180deg,#000 0%,#0a0a0a 50%,#000 100%)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-kicker"><span class="t-es">VII · Protocolo Operativo</span><span class="t-en">VII · Operational Protocol</span></span>
+      <h2 class="section-title">
+        <span class="t-es">Protocolo de Liberación por Hitos</span>
+        <span class="t-en">Milestone-Based Disbursement</span>
+      </h2>
+      <p class="section-sub">
+        <span class="t-es">Un custodio neutral libera el capital únicamente contra hitos de construcción verificados.</span>
+        <span class="t-en">A neutral custodian releases capital only against verified construction milestones.</span>
+      </p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="protocol-steps reveal">
+      <div class="step">
+        <div class="stepnum">1</div>
+        <h4><span class="t-es">Constitución Escrow</span><span class="t-en">Escrow Set-up</span></h4>
+        <p><span class="t-es">El inversor transfiere USD 250.000 a la cuenta fiduciaria maestra en Panamá.</span><span class="t-en">The investor wires USD 250,000 to the master escrow account in Panama.</span></p>
+      </div>
+      <div class="step">
+        <div class="stepnum">2</div>
+        <h4><span class="t-es">Segregación del Bono</span><span class="t-en">Channel Fee Segregation</span></h4>
+        <p><span class="t-es">El 20% (USD 50.000) se libera al banquero colocador en 5 días hábiles tras el Compliance.</span><span class="t-en">20% (USD 50,000) released to the placing banker within 5 business days post-Compliance.</span></p>
+      </div>
+      <div class="step">
+        <div class="stepnum">3</div>
+        <h4><span class="t-es">Verificación por Hitos</span><span class="t-en">Milestone Verification</span></h4>
+        <p><span class="t-es">Interventoría independiente y operador hotelero certifican el avance físico in situ.</span><span class="t-en">Independent inspector and hotel operator certify physical progress on site.</span></p>
+      </div>
+      <div class="step">
+        <div class="stepnum">4</div>
+        <h4><span class="t-es">Instrucción de Pago</span><span class="t-en">Payment Instruction</span></h4>
+        <p><span class="t-es">El comité técnico del fideicomiso emite la orden de transferencia directa a contratistas.</span><span class="t-en">The trust's technical committee issues the direct transfer order to contractors.</span></p>
+      </div>
+    </div>
+
+    <div class="lang-card reveal" style="margin-top:48px">
+      <h3>
+        <span class="t-es">Fases del Protocolo de Desembolso</span>
+        <span class="t-en">Disbursement Protocol Phases</span>
+      </h3>
+      <p>
+        <span class="t-es"><b>Hito 0 · Entrada de caja:</b> el inversor deposita los USD 250.000 en la cuenta fiduciaria en Panamá. El 20% se libera al banquero colocador en 5 días hábiles tras el Compliance y la emisión del título.</span>
+        <span class="t-en"><b>Milestone 0 · Cash entry:</b> the investor deposits USD 250,000 into the Panamanian trust account. 20% is released to the placing banker within 5 business days post-Compliance and title issuance.</span>
+      </p>
+      <p>
+        <span class="t-es"><b>Retención del CAPEX inicial:</b> los USD 200.000 netos por título se acumulan en el patrimonio autónomo del fideicomiso.</span>
+        <span class="t-en"><b>Initial CAPEX retention:</b> the net USD 200,000 per title accumulates in the trust's autonomous estate.</span>
+      </p>
+      <p>
+        <span class="t-es"><b>Liberación por hitos de construcción:</b> el fiduciario no entrega el dinero libremente al promotor. Los fondos se liberan contra la presentación de certificados de avance de obra firmados por ingenieros supervisores independientes y el operador hotelero.</span>
+        <span class="t-en"><b>Milestone-based release:</b> the fiduciary does not release funds freely to the promoter. Funds are released against progress certificates signed by independent supervising engineers and the hotel operator.</span>
+      </p>
+      <p>
+        <span class="t-es"><b>Excedente post-CAPEX:</b> cubierto el CAPEX total (USD 739,74 M), el excedente inicial (más de USD 260 M) y los flujos recurrentes anuales (USD 250 M por cuotas de mantenimiento) se destinan a la reserva estratégica, fondo de contingencia insular y dividendos del promotor.</span>
+        <span class="t-en"><b>Post-CAPEX surplus:</b> once total CAPEX (USD 739.74 M) is covered, the initial surplus (over USD 260 M) and recurring annual flows (USD 250 M in maintenance fees) are allocated to strategic reserves, the island contingency fund and promoter dividends.</span>
+      </p>
+    </div>
+
+    <div class="quote-block reveal">
+      <blockquote>
+        <span class="t-es">"El capital no fluye hacia el promotor — fluye hacia el hito. El fideicomiso es la puerta, el ingeniero es la llave."</span>
+        <span class="t-en">"Capital does not flow to the promoter — it flows to the milestone. The trust is the gate, the engineer is the key."</span>
+      </blockquote>
+      <cite>— Escrow &amp; Disbursement Trust · Article IV</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 8 · TAX & CORPORATE ===== -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-kicker"><span class="t-es">VIII · Impacto Fiscal y Corporativo</span><span class="t-en">VIII · Tax &amp; Corporate Impact</span></span>
+      <h2 class="section-title">
+        <span class="t-es">Impacto Fiscal y Corporativo</span>
+        <span class="t-en">Fiscal &amp; Corporate Impact</span>
+      </h2>
+      <p class="section-sub">
+        <span class="t-es">Una jurisdicción fiscal territorial que maximiza la eficiencia, la discreción y la seguridad jurídica transfronteriza.</span>
+        <span class="t-en">A territorial tax jurisdiction that maximises efficiency, discretion and cross-border legal certainty.</span>
+      </p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="legal-grid reveal">
+      <div class="legal-card">
+        <div class="ic">§</div>
+        <h4><span class="t-es">Neutralidad Fiscal</span><span class="t-en">Tax Neutrality</span></h4>
+        <div class="it"><span class="t-es">Neutralidad Fiscal del Fideicomiso</span><span class="t-en">Trust Tax Neutrality</span></div>
+        <p>
+          <span class="t-es">Conforme a la legislación panameña, el fideicomiso no está sujeto al ISR por operaciones o rentas de fuente extranjera ni por la administración de patrimonios globales.</span>
+          <span class="t-en">Under Panamanian law, the trust itself is not subject to income tax on foreign-source operations or on the administration of global estates.</span>
+        </p>
+        <div class="ref"><span class="t-es">Sistema Territorial</span><span class="t-en">Territorial Tax</span></div>
+      </div>
+      <div class="legal-card">
+        <div class="ic">§</div>
+        <h4><span class="t-es">Cero Impuesto Sucesorio</span><span class="t-en">No Estate Tax</span></h4>
+        <div class="it"><span class="t-es">Cero Impuesto Sucesorio</span><span class="t-en">No Inheritance Tax</span></div>
+        <p>
+          <span class="t-es">En Panamá no existe el impuesto de herencia. La transmisión de los derechos del Título Executive a los herederos se realiza sin los costosos y públicos procesos de homologación testamentaria.</span>
+          <span class="t-en">Panama levies no inheritance tax — transfer of Executive Title rights to heirs bypasses probate courts entirely.</span>
+        </p>
+        <div class="ref"><span class="t-es">Sin Sucesiones</span><span class="t-en">No Estate / Gift Tax</span></div>
+      </div>
+      <div class="legal-card">
+        <div class="ic">§</div>
+        <h4><span class="t-es">Confidencialidad</span><span class="t-en">Confidentiality</span></h4>
+        <div class="it"><span class="t-es">Confidencialidad</span><span class="t-en">Compliant Privacy</span></div>
+        <p>
+          <span class="t-es">La identidad detallada de los beneficiarios finales se mantiene en estricta reserva en los archivos privados de la entidad fiduciaria regulada, sin exposición en registros públicos abiertos.</span>
+          <span class="t-en">Ultimate beneficiaries' identity remains in strict reserve within the regulated fiduciary's private archives, with no exposure in public registries.</span>
+        </p>
+        <div class="ref"><span class="t-es">Privacidad Cumplida</span><span class="t-en">Compliant Privacy</span></div>
+      </div>
+    </div>
+
+    <div class="lang-card reveal" style="margin-top:48px">
+      <h3>
+        <span class="t-es">Planificación Sucesoria &amp; Asset Protection</span>
+        <span class="t-en">Succession Planning &amp; Asset Protection</span>
+      </h3>
+      <p>
+        <span class="t-es">El fideicomiso permite estructurar con <b>precisión quirúrgica la gobernanza familiar</b>, estableciendo sucesores claros, reglas de uso rotativo del Santuario y la preservación del capital a largo plazo sin fricciones legales.</span>
+        <span class="t-en">The trust enables structuring <b>family governance with surgical precision</b>, establishing clear successors, rules for rotating use of the Sanctuary and long-term capital preservation without legal friction.</span>
+      </p>
+      <p>
+        <span class="t-es">El mecanismo de recompra (<b>Buyback Floor de USD 150.000</b>) cuenta con un respaldo institucional independiente de los vaivenes comerciales de la promotora. Ante demandas civiles, embargos o contingencias comerciales en los países de origen, los bienes y derechos vinculados al Santuario son <b>legalmente inalcanzables</b> por terceros.</span>
+        <span class="t-en">The buyback mechanism (<b>USD 150,000 Buyback Floor</b>) is backed by an institutional guarantee independent of the promoter's commercial fortunes. Against civil suits, attachments or commercial contingencies in the investor's home country, the assets and rights linked to the Sanctuary are <b>legally unreachable</b> by third parties.</span>
+      </p>
+      <ul>
+        <li><span class="t-es"><b>Marco territorial:</b> solo se grava la renta de fuente panameña.</span><span class="t-en"><b>Territorial framework:</b> only Panamanian-source income is taxed.</span></li>
+        <li><span class="t-es"><b>Cero impuesto sobre sucesiones y donaciones.</b></span><span class="t-en"><b>Zero estate and gift tax.</b></span></li>
+        <li><span class="t-es"><b>Cumplimiento de estándares internacionales</b> de transparencia (CRS / FATCA).</span><span class="t-en"><b>Compliance with international standards</b> on transparency (CRS / FATCA).</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 9 · SYNTHESIS ===== -->
+<section style="background:linear-gradient(180deg,#000 0%,#0a0a0a 50%,#000 100%)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-kicker"><span class="t-es">IX · Síntesis</span><span class="t-en">IX · Synthesis</span></span>
+      <h2 class="section-title">
+        <span class="t-es">El Fideicomiso como Envolvente Soberana</span>
+        <span class="t-en">The Trust as a Sovereign Envelope</span>
+      </h2>
+      <p class="section-sub">
+        <span class="t-es">Un resumen de cómo el instrumento fiduciario panameño convierte USD 1.250 M de capital en un legado protegido y gobernado.</span>
+        <span class="t-en">A summary of how the Panamanian fiduciary instrument converts USD 1.25 B of capital into a protected, governed legacy.</span>
+      </p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="lang-card reveal">
+      <h3>
+        <span class="t-es">Por qué el Fideicomiso Panameño</span>
+        <span class="t-en">Why the Panamanian Trust</span>
+      </h3>
+      <p>
+        <span class="t-es">El fideicomiso panameño no es un mero vehículo financiero: es una <b>envolvente soberana</b> que transforma el capital en propósito y el propósito en legado protegido. Bajo la Ley 1 de 1997, los USD 1.250 millones recaudados por los 5.000 títulos Executive entran directamente al patrimonio autónomo, blindados de contingencias fiscales y embargos externos.</span>
+        <span class="t-en">The Panamanian trust is not a mere financial vehicle: it is a <b>sovereign envelope</b> that converts capital into purpose and purpose into protected legacy. Under Law 1 of 1997, the USD 1.25 billion raised from the 5,000 Executive titles flows directly into the autonomous estate, shielded from fiscal contingencies and external attachments.</span>
+      </p>
+      <p>
+        <span class="t-es">El protocolo de liberación por hitos garantiza que cada dólar del CAPEX de USD 739,74 M solo se libere contra certificados de avance de obra firmados por interventoría independiente y validados por el operador hotelero de ultra-lujo.</span>
+        <span class="t-en">The milestone-based disbursement protocol ensures that every dollar of the USD 739.74 M CAPEX is only released against progress certificates signed by independent inspection and validated by the ultra-luxury hotel operator.</span>
+      </p>
+      <p>
+        <span class="t-es">Para el inversor UHNWI, el fideicomiso ofrece <b>protección anti-litigio</b>, <b>planificación sucesoria sin probate</b>, <b>privacidad fiduciaria</b> y un <b>suelo de liquidez de USD 150.000</b> contractualmente dotado. Para el promotor, ofrece caja blindada, independencia de la deuda bancaria y máxima transparencia ante Family Offices internacionales.</span>
+        <span class="t-en">For the UHNWI investor, the trust provides <b>anti-litigation protection</b>, <b>probate-free succession planning</b>, <b>fiduciary privacy</b> and a contractually endowed <b>USD 150,000 liquidity floor</b>. For the promoter, it provides shielded cash, independence from bank debt and maximum transparency before international Family Offices.</span>
+      </p>
+      <p>
+        <span class="t-es"><b>La Porcada no es solo un destino — es una arquitectura fiduciaria viviente.</b></span>
+        <span class="t-en"><b>La Porcada is not just a destination — it is a living fiduciary architecture.</b></span>
+      </p>
+    </div>
+
+    <div class="quote-block reveal">
+      <blockquote>
+        <span class="t-es">"En una época de ruido, el fideicomiso panameño es silencio hecho ley. En una época de riesgo, es capital hecho soberano."</span>
+        <span class="t-en">"In an age of noise, the Panamanian trust is silence made legal. In an age of risk, it is capital made sovereign."</span>
+      </blockquote>
+      <cite>— TAKYMA Investment Pioneer</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <img src="images/LOGO.PNG" alt="TAKYMA" class="footer-logo">
+    <div class="copyright">
+      <span class="yr">© 2026</span>
+      ECORESORT LA PORCADA
+      <span class="by">by TAKYMA Investment Pioneer</span>
+    </div>
+    <div class="meta">
+      Santuario Isla La Porcada <span>·</span> Chiriquí <span>·</span> República de Panamá <span>·</span> Private Placement Memorandum
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== Language toggle =====
+  const body = document.body;
+  const langBtn = document.getElementById('langToggle');
+  langBtn.addEventListener('click', () => {
+    const cur = body.getAttribute('data-lang');
+    const next = cur === 'es' ? 'en' : 'es';
+    body.setAttribute('data-lang', next);
+    document.documentElement.setAttribute('lang', next);
+  });
+
+  // ===== Audio toggle =====
+  const audio = document.getElementById('bgAudio');
+  const audioBtn = document.getElementById('audioToggle');
+  const audioPrompt = document.getElementById('audioPrompt');
+  audio.volume = 0.45;
+
+  function playAudio(){
+    audio.play().then(()=>{
+      audioBtn.classList.remove('muted');
+      audioBtn.classList.add('playing');
+      audioPrompt.classList.add('hidden');
+    }).catch(err=>{
+      console.warn('Audio playback blocked:', err);
+    });
+  }
+  function pauseAudio(){
+    audio.pause();
+    audioBtn.classList.add('muted');
+    audioBtn.classList.remove('playing');
+  }
+  audioBtn.addEventListener('click', () => {
+    if(audio.paused){ playAudio(); } else { pauseAudio(); }
+  });
+  audioPrompt.addEventListener('click', playAudio);
+
+  // ===== Scroll reveal =====
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+  reveals.forEach(el=>io.observe(el));
+
+  // ===== Ensure video plays (some browsers need a nudge) =====
+  const heroVid = document.querySelector('.hero-video');
+  if(heroVid){
+    heroVid.muted = true;
+    heroVid.play().catch(()=>{});
+    document.addEventListener('click', function once(){
+      heroVid.play().catch(()=>{});
+      document.removeEventListener('click', once);
+    }, {once:true});
+  }
+</script>
+
+</body>
+</html>
